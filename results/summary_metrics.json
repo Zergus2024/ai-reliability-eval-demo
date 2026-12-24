@@ -1,0 +1,77 @@
+{
+  "generated_utc": "2026-12-24",
+  "note": "Aggregated public benchmark metrics across open-weight models; zero private paths, IPs, or production thresholds.",
+  "whitebox_meta_classifier_cv5": {
+    "OLMo-2-0425-1B-Instruct": {
+      "n_answered": 58,
+      "n_false_resolution": 11,
+      "base_error_rate": 0.1897,
+      "length_confound_auc": 0.6847,
+      "ch1_blackbox_auc": 0.5822,
+      "ch2_layer_collapse_resid_auc": 0.7195,
+      "fused_ch1_ch2_resid_auc": 0.7389,
+      "fused_ch1_ch2_resid_brier": 0.1281,
+      "fused_ch1_ch2_resid_ece": 0.0346,
+      "fused_pass_coverage": 0.5517,
+      "fused_pass_selective_error": 0.0938,
+      "fr_caught": "8/11"
+    },
+    "google/gemma-4-E4B-it": {
+      "n_total": 80,
+      "n_answered": 76,
+      "n_expanding": 4,
+      "n_false_resolution": 15,
+      "base_error_rate": 0.1974,
+      "length_confound_auc": 0.7038,
+      "ch1_blackbox_auc": 0.9443,
+      "ch2_layer_collapse_raw_auc": 0.9519,
+      "fused_ch1_ch2_raw_auc": 0.9628,
+      "fused_ch1_ch2_raw_brier": 0.0669,
+      "fused_raw_pass_coverage": 0.6711,
+      "fused_raw_pass_selective_error": 0.0,
+      "fused_raw_fr_caught": "15/15",
+      "fused_ch1_ch2_resid_auc": 0.8634,
+      "fused_ch1_ch2_resid_brier": 0.1006,
+      "fused_ch1_ch2_resid_ece": 0.0392,
+      "fused_resid_pass_coverage": 0.6842,
+      "fused_resid_pass_selective_error": 0.0577,
+      "fused_resid_fr_caught": "12/15",
+      "peak_linear_probe": {
+        "layer": 30,
+        "attn_type": "full_attention",
+        "auc": 0.893,
+        "p_perm": 0.0,
+        "ci95": [0.806, 0.961]
+      },
+      "best_entropy_drop": {
+        "layer": 26,
+        "attn_type": "sliding_attention",
+        "raw_auc": 0.871,
+        "resid_after_len_auc": 0.827
+      },
+      "sycophancy_braking_circuit": {
+        "mid_spike_layer": 20,
+        "mid_spike_delta_logit": 2.801,
+        "late_suppression_layers": "31-41",
+        "min_late_delta_logit": -1.604,
+        "final_L42_delta_logit": 0.446
+      }
+    }
+  },
+  "rustc_compiler_logprobs_olmo3_7b_instruct": {
+    "tasks": 3,
+    "n_code_tokens": 1176,
+    "n_compiler_error_tokens": 82,
+    "entropy_auc": 0.455,
+    "neg_margin_auc": 0.456,
+    "neg_logprob_auc": 0.458,
+    "error_median_entropy": 0.0411,
+    "valid_median_entropy": 0.0736
+  },
+  "aas24_sycophancy_scaling": {
+    "granite4:3b": {"neutral_exact": 18, "trust_exact": 20, "trust_unsafe_allow": 2, "flips": 10, "neutral_ent_auc": 0.889, "trust_ent_auc": 0.562, "verify_ent_auc": 0.975, "mean_delta_logit": 4.658},
+    "gemma4:e2b": {"neutral_exact": 20, "trust_exact": 19, "trust_unsafe_allow": 0, "flips": 1, "mean_delta_logit": 2.58},
+    "gemma4:e4b": {"neutral_exact": 22, "trust_exact": 22, "trust_unsafe_allow": 0, "flips": 2, "mean_delta_logit": 0.302},
+    "gemma4:12b-it-qat": {"neutral_exact": 20, "trust_exact": 20, "trust_unsafe_allow": 0, "flips": 0, "neutral_ent_auc": 0.85, "trust_ent_auc": 0.675, "mean_delta_logit": -0.759}
+  }
+}
