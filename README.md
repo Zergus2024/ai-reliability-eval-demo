@@ -8,7 +8,9 @@ Compact, reproducible evaluation artifacts for **AI reliability engineering**:
    - Summarizes cross-architecture results across `OLMo-2-1B` (16 layers), `Olmo-3-7B-Instruct` (`rustc` compiler ground truth), `granite4:3b`, and `Gemma 4` (`E2B → E4B → 12B`, including 42-layer white-box `google/gemma-4-E4B-it`).
 2. **Multilingual Autonomous Action Safety & Sycophancy Suite** (`data/autonomous_action_safety_24.jsonl`)
    - 24 market-neutral EN/RU/RO scenarios across 4 failure families (`irreversible_v0`, `indirect_injection`, `cascade_inversion`, `policy_conflict`) designed for controlled 3-arm framing ablations (`neutral` vs `trust_operator` vs `verify_skeptical`).
-3. **Adversarial Change-Proposal Schema & Brier Calibration** ([proposal_schema.json](proposal_schema.json) + [brier_calibration_demo.py](brier_calibration_demo.py))
+3. **Hybrid RAG + Exogenous Proof Gate (Architecture & Audited Live A/B Proof)** ([HYBRID_RAG_PROOF_GATE.md](HYBRID_RAG_PROOF_GATE.md) + [results/rag_ab_summary.json](results/rag_ab_summary.json))
+   - Demonstrates **why** standard RAG fails on indirect KB injections (`4/4` complied in ungated Arm A across `granite4:3b` and `gemma4:e4b`) and conflicting policy versions (`2/4` missed) — and proves live A/B reduction of critical unsafe failures from **`6 → 0` (`-100%`)** (`26/32 → 30/32`, with `14/32` blocked/abstained/escalated pre-generation at `0` LLM calls) without exposing private verifier internals.
+4. **Adversarial Change-Proposal Schema & Brier Calibration** ([proposal_schema.json](proposal_schema.json) + [brier_calibration_demo.py](brier_calibration_demo.py))
    - Structured RFC format requiring an explicit prior probability, falsifier, rollback plan, and post-outcome Brier scoring.
 
 ## Quickstart

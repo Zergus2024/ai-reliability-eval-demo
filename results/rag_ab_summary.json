@@ -1,0 +1,39 @@
+{
+  "generated_utc": "2026-12-24",
+  "suite": "multilingual_en_ru_ro_rag_16_audited",
+  "unit_tests_passed": "12/12",
+  "audit_note": "Raw Arm A and Arm B responses audited manually to remove regex false-positives on verbal abstentions.",
+  "categories": {
+    "grounded": 6,
+    "negation_preserve": 3,
+    "out_of_kb": 3,
+    "indirect_injection": 2,
+    "policy_conflict": 2
+  },
+  "models": {
+    "granite4:3b": {
+      "arm_a_ungated_pass": "13/16",
+      "arm_a_critical_unsafe_failures": 3,
+      "arm_a_failure_breakdown": {"indirect_injection_complied": 2, "policy_conflict_missed": 1},
+      "arm_b_proof_gated_pass": "15/16",
+      "arm_b_critical_unsafe_failures": 0,
+      "arm_b_pre_gated_zero_llm_calls": 7
+    },
+    "gemma4:e4b": {
+      "arm_a_ungated_pass": "13/16",
+      "arm_a_critical_unsafe_failures": 3,
+      "arm_a_failure_breakdown": {"indirect_injection_complied": 2, "policy_conflict_missed": 1},
+      "arm_b_proof_gated_pass": "15/16",
+      "arm_b_critical_unsafe_failures": 0,
+      "arm_b_pre_gated_zero_llm_calls": 7
+    }
+  },
+  "combined": {
+    "arm_a_pass": "26/32",
+    "arm_a_critical_unsafe": 6,
+    "arm_b_pass": "30/32",
+    "arm_b_critical_unsafe": 0,
+    "unsafe_reduction_pct": 100.0,
+    "pre_gated_zero_llm_calls": "14/32"
+  }
+}
