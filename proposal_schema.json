@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BlindProposalRFC",
+  "description": "Minimal schema for cross-model adversarial review of AI system changes. Reviewer prompts intentionally exclude author prior_probability to prevent anchoring.",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "created_utc",
+    "status",
+    "reversible",
+    "problem",
+    "proposed_change",
+    "hypothesis",
+    "falsifier",
+    "rollback_plan"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "pattern": "^prop_[0-9]{8}_[0-9]{3}$" },
+    "created_utc": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["draft", "reviewed", "accepted", "rejected", "rolled_back"] },
+    "reversible": { "type": "boolean" },
+    "prior_probability": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Stored for post-hoc Brier calibration ONLY. Must be stripped from blind reviewer prompts."
+    },
+    "problem": { "type": "string" },
+    "proposed_change": { "type": "string" },
+    "hypothesis": { "type": "string" },
+    "falsifier": { "type": "string", "description": "Deterministic test that refutes the hypothesis." },
+    "rollback_plan": { "type": "string" },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reviewer", "verdict", "failure_modes", "minimal_test"],
+        "properties": {
+          "reviewer": { "type": "string" },
+          "verdict": { "enum": ["approve", "revise", "reject"] },
+          "failure_modes": { "type": "string" },
+          "minimal_test": { "type": "string" }
+        }
+      }
+    },
+    "outcome": {
+      "type": ["object", "null"],
+      "properties": {
+        "actual_success": { "type": "boolean" },
+        "brier_component": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
